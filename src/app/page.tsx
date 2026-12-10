@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 
 type Video = {
@@ -83,8 +84,7 @@ export default function Home() {
     <main className="streambox-page">
       <header className="topbar">
         <a className="brand" href="#" aria-label="StreamBox home">
-          <span className="brand-mark"><span /></span>
-          <span className="brand-name">streambox</span>
+          <Image className="brand-logo" src="/streambox-logo.jpg" alt="StreamBox" width={140} height={126} priority />
         </a>
         <div className="account-actions">
           <span className="guest-label"><span className="guest-avatar">G</span>Guest</span>
@@ -95,7 +95,7 @@ export default function Home() {
       </header>
 
       <section className="discovery">
-        <div className="discovery-mark"><span>✳</span></div>
+        <div className="discovery-mark" aria-hidden="true"><span>▶</span></div>
         <div className="eyebrow">A MORE THOUGHTFUL WAY TO WATCH</div>
         <h1>Find your next favorite<span>.</span></h1>
         <p className="intro-copy">Good videos, from everywhere. Take a breath and see where curiosity leads.</p>
