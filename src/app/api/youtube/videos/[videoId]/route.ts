@@ -3,9 +3,12 @@ import { NextRequest, NextResponse } from "next/server";
 const YOUTUBE_API = "https://www.googleapis.com/youtube/v3/videos";
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ videoId: string }> },
 ) {
+  if (request.cookies.get("streambox-youtube-consent")?.value !== "accepted") {
+    return NextResponse.json({ error: "Accept the YouTube terms and privacy notice before loading this video." }, { status: 403 });
+  }
   const apiKey = process.env.YOUTUBE_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
