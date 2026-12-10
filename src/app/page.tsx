@@ -33,7 +33,7 @@ const videos: Video[] = [
 export default function Home() {
   const [draftQuery, setDraftQuery] = useState("");
   const [activeQuery, setActiveQuery] = useState("");
-  const [mode, setMode] = useState<"mix" | "latest" | "search">("mix");
+  const [mode, setMode] = useState<"home" | "latest" | "search">("home");
   const [selected, setSelected] = useState<Video | null>(null);
 
   const visible = useMemo(() => {
@@ -73,18 +73,13 @@ export default function Home() {
     setMode("latest");
   }
 
-  const sectionTitle =
-    mode === "latest"
-      ? "Fresh from across the web"
-      : mode === "search" && activeQuery
-        ? "Results for “" + activeQuery + "”"
-        : "A considered mix";
+  const sectionTitle = mode === "latest" ? "Fresh from across the web" : activeQuery ? "Results for “" + activeQuery + "”" : "Videos to explore";
 
   return (
     <main className="streambox-page">
       <header className="topbar">
         <a className="brand" href="#" aria-label="StreamBox home">
-          <Image className="brand-logo" src="/streambox-logo.jpg" alt="StreamBox" width={140} height={126} priority />
+          <Image className="brand-logo" src="/streambox-logo.webp" alt="StreamBox" width={140} height={126} priority />
         </a>
         <div className="account-actions">
           <span className="guest-label"><span className="guest-avatar">G</span>Guest</span>
@@ -119,42 +114,81 @@ export default function Home() {
         <div className="quiet-promise"><span>✦</span> No account needed to explore</div>
       </section>
 
-      <section className="video-section" aria-live="polite">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow section-eyebrow"><span className="eyebrow-rule" /> THE STREAMBOX MIX</div>
-            <h2>{sectionTitle}</h2>
+      {mode !== "home" && (
+        <section className="video-section" aria-live="polite">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow section-eyebrow"><span className="eyebrow-rule" /> {mode === "latest" ? "LATEST VIDEOS" : "VIDEO SEARCH"}</div>
+              <h2>{sectionTitle}</h2>
+            </div>
+            <span className="video-count">{visible.length} videos</span>
           </div>
-          <span className="video-count">{visible.length} videos</span>
-        </div>
-        {visible.length > 0 ? (
-          <div className="video-grid">
-            {visible.map((video) => (
-              <button className="video-card" key={video.id} onClick={() => setSelected(video)}>
-                <span className={"thumbnail " + video.colors}>
-                  <span className="thumb-art">{video.art}</span>
-                  <span className="duration">{video.duration}</span>
-                </span>
-                <span className="card-meta">
-                  <span className="creator-avatar">{video.creator.charAt(0)}</span>
-                  <span className="card-text">
-                    <strong>{video.title}</strong>
-                    <span className="creator-name">{video.creator}</span>
-                    <span className="video-stats">{video.source} <i>·</i> {video.age}</span>
+          {visible.length > 0 ? (
+            <div className="video-grid">
+              {visible.map((video) => (
+                <button className="video-card" key={video.id} onClick={() => setSelected(video)}>
+                  <span className={"thumbnail " + video.colors}>
+                    <span className="thumb-art">{video.art}</span>
+                    <span className="duration">{video.duration}</span>
                   </span>
-                </span>
-              </button>
-            ))}
-          </div>
-        ) : (
-          <div className="empty-state">
-            <span>⌕</span>
-            <h3>No matches in this sample collection</h3>
-            <p>Try another video, creator, or topic.</p>
-          </div>
-        )}
-      </section>
+                  <span className="card-meta">
+                    <span className="creator-avatar">{video.creator.charAt(0)}</span>
+                    <span className="card-text">
+                      <strong>{video.title}</strong>
+                      <span className="creator-name">{video.creator}</span>
+                      <span className="video-stats">{video.source} <i>·</i> {video.age}</span>
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="empty-state">
+              <span>⌕</span>
+              <h3>No matches in this sample collection</h3>
+              <p>Try another video, creator, or topic.</p>
+            </div>
+          )}
+        </section>
+      )}
 
+      <section className="library-section" aria-label="Your library">
+        <div className="section-heading library-heading">
+          <div>
+            <div className="eyebrow section-eyebrow"><span className="eyebrow-rule" /> YOUR LIBRARY</div>
+            <h2>Pick up where you left off</h2>
+          </div>
+        </div>
+        <div className="library-grid">
+          <article className="library-card">
+            <span className="library-icon history-icon">◷</span>
+            <span className="library-copy">
+              <span className="library-kicker">01 · YOUR WATCH TRAIL</span>
+              <strong>History</strong>
+              <span>Recently watched videos, all in one place.</span>
+            </span>
+            <span className="library-arrow">↗</span>
+          </article>
+          <article className="library-card">
+            <span className="library-icon saved-icon">♡</span>
+            <span className="library-copy">
+              <span className="library-kicker">02 · KEEP THE GOOD ONES</span>
+              <strong>Saved</strong>
+              <span>Videos you want to come back to.</span>
+            </span>
+            <span className="library-arrow">↗</span>
+          </article>
+          <article className="library-card">
+            <span className="library-icon playlist-icon">≡</span>
+            <span className="library-copy">
+              <span className="library-kicker">03 · MAKE IT YOURS</span>
+              <strong>Playlist</strong>
+              <span>Collections for whatever you're into.</span>
+            </span>
+            <span className="library-arrow">↗</span>
+          </article>
+        </div>
+      </section>
       <footer className="page-footer"><span>streambox</span><i>Curiosity, without the noise.</i><span>Preview edition</span></footer>
 
       {selected && (
