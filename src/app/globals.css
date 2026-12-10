@@ -20,7 +20,7 @@ button { color: inherit; }
 .streambox-page { min-height: 100vh; }
 .topbar { height: 100px; max-width: 1440px; margin: 0 auto; padding: 0 5.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(23,27,43,.13); background: rgba(245,242,233,.96); }
 .brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); }
-.brand-logo { display: block; width: 110px; height: 99px; object-fit: contain; mix-blend-mode: multiply; }
+.brand-logo { display: block; width: 110px; height: 99px; object-fit: contain;  }
 .account-actions { display: flex; align-items: center; gap: 20px; }
 .guest-label { display: inline-flex; align-items: center; gap: 8px; color: #656a76; font-size: 11px; }
 .guest-avatar { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: #e7e1d3; color: #5f5c57; font-size: 9px; font-weight: 700; }
@@ -51,6 +51,18 @@ button { color: inherit; }
 .quiet-promise { margin-top: 16px; color: #92929a; font-size: 9px; }
 .quiet-promise span { color: #ff3e2b; margin-right: 5px; }
 .video-section { max-width: 1160px; margin: 72px auto 0; padding: 0 36px 42px; }
+.library-section { max-width: 1160px; margin: 72px auto 0; padding: 0 36px 48px; }
+.library-heading { margin-bottom: 20px; }
+.library-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.library-card { min-height: 140px; display: flex; align-items: flex-start; gap: 12px; padding: 17px 14px; border: 1px solid #e5dfd1; border-radius: 10px; background: #fffdf6; text-align: left; }
+.library-icon { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: #171b2b; color: #ff3e2b; font-size: 19px; }
+.saved-icon { font-size: 18px; }.playlist-icon { font-size: 21px; }
+.library-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; }
+.library-kicker { margin: 2px 0 9px; color: #96939a; font-size: 7px; font-weight: 700; letter-spacing: 1px; }
+.library-copy strong { color: #171b2b; font: 700 14px "Manrope",sans-serif; }
+.library-copy>span:last-child { margin-top: 7px; color: #7e8088; font-size: 9px; line-height: 1.6; }
+.library-arrow { margin-left: auto; color: #ff3e2b; font-size: 13px; }
+
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 21px; }
 .section-eyebrow { display: flex; align-items: center; gap: 8px; font-size: 8px; }
 .eyebrow-rule { display: inline-block; width: 17px; height: 1px; background: #ff3e2b; }
@@ -92,6 +104,12 @@ button { color: inherit; }
   .brand-logo { width: 110px; height: 99px; }
   .discovery { padding-top: 52px; }
   .video-section { margin-top: 56px; padding: 0 22px 32px; }
+  .library-section { margin-top: 52px; padding: 0 22px 36px; }
+  .library-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+  .library-card { min-height: 155px; flex-direction: column; gap: 9px; padding: 13px 11px; }
+  .library-arrow { display: none; }
+  .library-copy { width: 100%; }
+  .library-kicker { font-size: 6px; letter-spacing: .7px; }
   .video-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 14px; }
   .page-footer { padding-right: 22px; padding-left: 22px; }
 }
@@ -102,7 +120,12 @@ button { color: inherit; }
   .discovery { padding: 42px 17px 0; }.discovery h1 { font-size: 34px; letter-spacing: -1.5px; }.intro-copy { font-size: 11px; }
   .search-form { margin-top: 23px; }.search-box { height: 51px; padding: 0 12px; gap: 9px; }.search-box input { font-size: 11px; }
   .search-actions { gap: 7px; }.search-button,.latest-button { padding: 0 10px; font-size: 9px; }
-  .video-section { margin-top: 47px; padding: 0 15px 27px; }.section-heading h2 { font-size: 17px; }.video-count { font-size: 8px; }
+  .video-section { margin-top: 47px; padding: 0 15px 27px; }
+  .library-section { margin-top: 46px; padding: 0 15px 27px; }
+  .library-grid { grid-template-columns: 1fr; gap: 9px; }
+  .library-card { min-height: 0; flex-direction: row; padding: 12px; }
+  .library-arrow { display: block; }
+  .library-heading h2,.section-heading h2 { font-size: 17px; }.video-count { font-size: 8px; }
   .video-grid { gap: 20px 10px; }.thumbnail { aspect-ratio: 1.35; }.thumb-art { font-size: 38px; }.card-text strong { font-size: 10px; }
   .page-footer { padding: 14px 15px 21px; }.page-footer i { display: none; }
   .watch-screen { height: 205px; }.watch-details { padding: 15px 17px 8px; }.playback-note { margin-right: 17px; margin-left: 17px; }.related-heading { margin-right: 17px; margin-left: 17px; }.related-list { padding-right: 17px; padding-left: 17px; }
