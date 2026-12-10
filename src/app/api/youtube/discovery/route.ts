@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const revalidate = 1800;
 
+const LIVE_SEARCH_REVALIDATE = 3600;
+const SHORTS_SEARCH_REVALIDATE = 21600;
+const TOPIC_SEARCH_REVALIDATE = 43200;
+
 type YoutubeItem = {
   id: string;
   title: string;
@@ -20,14 +24,19 @@ type YoutubeItem = {
 const API = "https://www.googleapis.com/youtube/v3";
 const API_KEY = () => process.env.YOUTUBE_API_KEY;
 
-async function youtubeJson(path: string, params: Record<string, string>) {
+async function youtubeJson(path: string, params: Record<string, string>, revalidateSeconds = 1800) {
   const key = API_KEY();
   if (!key) throw new Error("YouTube API key is not configured.");
   const url = new URL(`${API}/${path}`);
   url.search = new URLSearchParams({ ...params, key }).toString();
-  const response = await fetch(url, { next: { revalidate: 1800 } });
-  if (!response.ok) throw new Error("A YouTube feed could not be loaded.");
-  return response.json();
+  const response = await fetch(url, { next: { revalidate: revalidateSeconds } });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) {
+    const reason = payload?.error?.errors?.[0]?.reason;
+    const safeReason = typeof reason === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(reason) ? reason : "unknown";
+    throw new Error(`HTTP ${response.status} ${safeReason}`);
+  }
+  return payload;
 }
 
 function durationInSeconds(value?: string) {
@@ -59,7 +68,7 @@ function toVideo(item: Record<string, any>): YoutubeItem | null {
   };
 }
 
-async function searchFeed(query: string, extra: Record<string, string> = {}) {
+async function searchFeed(query: string, extra: Record<string, string> = {}, revalidateSeconds = 1800) {
   const search = await youtubeJson("search", {
     part: "snippet",
     type: "video",
@@ -67,9 +76,9 @@ async function searchFeed(query: string, extra: Record<string, string> = {}) {
     safeSearch: "moderate",
     regionCode: "IN",
     maxResults: "12",
-    q: query,
+    ...(query ? { q: query } : {}),
     ...extra,
-  });
+  }, revalidateSeconds);
   const requestedIds = [...new Set((search.items ?? []).map((item: any) => item.id?.videoId).filter(Boolean))] as string[];
   const ids = requestedIds.join(",");
   if (!ids) return [] as YoutubeItem[];
@@ -77,7 +86,7 @@ async function searchFeed(query: string, extra: Record<string, string> = {}) {
     part: "snippet,statistics,contentDetails,status",
     id: ids,
     maxResults: "50",
-  });
+  }, revalidateSeconds);
   const byId = new Map<string, YoutubeItem>();
   for (const item of details.items ?? []) {
     const video = toVideo(item);
@@ -96,11 +105,24 @@ async function popularFeed() {
   return (data.items ?? []).map(toVideo).filter((item: YoutubeItem | null): item is YoutubeItem => Boolean(item?.embeddable));
 }
 
+function describeFeedFailure(error: unknown) {
+  const message = error instanceof Error ? error.message : "";
+  if (/quotaExceeded|dailyLimitExceeded|rateLimitExceeded/i.test(message)) return "YouTube API daily quota reached";
+  if (/accessNotConfigured/i.test(message)) return "YouTube Data API v3 is not enabled for this project";
+  if (/API_KEY_INVALID|keyInvalid|API_KEY_HTTP_REFERRER_BLOCKED|API_KEY_IP_ADDRESS_BLOCKED|referer|ipAddressBlocked/i.test(message)) {
+    return "API key is invalid or blocked by its restrictions";
+  }
+  const status = message.match(/HTTP (\d{3})/)?.[1];
+  return status ? `YouTube API returned HTTP ${status}` : "YouTube API request failed";
+}
+
 async function safely<T>(label: string, load: () => Promise<T>, errors: string[]) {
   try {
     return await load();
-  } catch {
-    errors.push(label);
+  } catch (error) {
+    const reason = describeFeedFailure(error);
+    console.warn(`[StreamBox] ${label}: ${reason}`);
+    errors.push(`${label} — ${reason}`);
     return [] as unknown as T;
   }
 }
@@ -115,19 +137,19 @@ export async function GET(request: NextRequest) {
 
   const errors: string[] = [];
   const publishedAfter = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-  publishedAfter.setUTCMinutes(0, 0, 0);
+  publishedAfter.setUTCHours(Math.floor(publishedAfter.getUTCHours() / 6) * 6, 0, 0, 0);
   const [popular, live, shorts, gaming, music, travel, science] = await Promise.all([
     safely("Trending videos", popularFeed, errors),
-    safely("Live broadcasts", () => searchFeed("", { eventType: "live", order: "viewCount" }), errors),
+    safely("Live broadcasts", () => searchFeed("", { eventType: "live", order: "viewCount" }, LIVE_SEARCH_REVALIDATE), errors),
     safely("Shorts", () => searchFeed("#shorts", {
       videoDuration: "short",
       order: "viewCount",
       publishedAfter: publishedAfter.toISOString(),
-    }), errors),
-    safely("Gaming", () => searchFeed("gaming", { order: "viewCount" }), errors),
-    safely("Music", () => searchFeed("music", { order: "viewCount" }), errors),
-    safely("Travel", () => searchFeed("travel documentary", { order: "viewCount" }), errors),
-    safely("Science", () => searchFeed("science documentary", { order: "viewCount" }), errors),
+    }, SHORTS_SEARCH_REVALIDATE), errors),
+    safely("Gaming", () => searchFeed("gaming", { order: "viewCount" }, TOPIC_SEARCH_REVALIDATE), errors),
+    safely("Music", () => searchFeed("music", { order: "viewCount" }, TOPIC_SEARCH_REVALIDATE), errors),
+    safely("Travel", () => searchFeed("travel documentary", { order: "viewCount" }, TOPIC_SEARCH_REVALIDATE), errors),
+    safely("Science", () => searchFeed("science documentary", { order: "viewCount" }, TOPIC_SEARCH_REVALIDATE), errors),
   ]);
 
   const shortIds = new Set<string>();
