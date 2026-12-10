@@ -7,219 +7,155 @@ type Video = {
   id: number;
   title: string;
   creator: string;
-  source: "YouTube" | "Facebook" | "Vimeo";
   category: string;
   duration: string;
-  views: string;
-  age: string;
-  publishedHours: number;
-  colors: string;
+  viewers: string;
+  color: string;
   art: string;
-  tags: string[];
 };
 
-const videos: Video[] = [
-  { id: 1, title: "The quiet art of starting over", creator: "Maya Chen", source: "YouTube", category: "Ideas", duration: "12:48", views: "248K", age: "2 days ago", publishedHours: 48, colors: "sunset", art: "🌅", tags: ["Ideas", "Lifestyle", "Stories"] },
-  { id: 2, title: "I built a tiny cabin in the woods", creator: "Field Notes", source: "Vimeo", category: "Documentary", duration: "18:22", views: "91K", age: "1 week ago", publishedHours: 168, colors: "forest", art: "🏡", tags: ["Documentary", "Travel", "Lifestyle"] },
-  { id: 3, title: "Why everything you know about sleep is changing", creator: "The Curious Mind", source: "YouTube", category: "Science", duration: "21:06", views: "1.2M", age: "5 days ago", publishedHours: 120, colors: "night", art: "🌙", tags: ["Science", "Ideas", "Learning"] },
-  { id: 4, title: "A Sunday in Kyoto, filmed on 35mm", creator: "Ari & Away", source: "Facebook", category: "Travel", duration: "09:14", views: "42K", age: "3 days ago", publishedHours: 72, colors: "temple", art: "⛩️", tags: ["Travel", "Culture", "Lifestyle"] },
-  { id: 5, title: "Making a meal from the last things in my fridge", creator: "Dinner, Maybe", source: "YouTube", category: "Food", duration: "14:37", views: "386K", age: "1 day ago", publishedHours: 24, colors: "kitchen", art: "🍋", tags: ["Food", "Lifestyle"] },
-  { id: 6, title: "The ocean has a sound you have never heard", creator: "Blue Planet Lab", source: "Vimeo", category: "Science", duration: "16:51", views: "723K", age: "6 days ago", publishedHours: 144, colors: "ocean", art: "🐋", tags: ["Science", "Documentary", "Nature"] },
-  { id: 7, title: "Learning to draw by drawing badly", creator: "Theo Makes", source: "YouTube", category: "Creativity", duration: "11:03", views: "107K", age: "4 days ago", publishedHours: 96, colors: "studio", art: "🎨", tags: ["Creativity", "Learning", "Ideas"] },
-  { id: 8, title: "A train ride through the Swiss Alps", creator: "Elsewhere, Slowly", source: "Facebook", category: "Travel", duration: "24:10", views: "512K", age: "2 weeks ago", publishedHours: 336, colors: "alps", art: "🚞", tags: ["Travel", "Nature", "Documentary"] },
-  { id: 9, title: "Three easy ways to use ripe mangoes", creator: "Good Things Kitchen", source: "YouTube", category: "Food", duration: "08:32", views: "76K", age: "1 day ago", publishedHours: 24, colors: "kitchen", art: "🥭", tags: ["Food", "Lifestyle"] },
+const streams: Video[] = [
+  { id: 1, title: "Midnight Drift — Tokyo After Dark", creator: "NeonRacer", category: "RETRO GAMING", duration: "LIVE", viewers: "24.8K", color: "thumb-cyan", art: "🏎️" },
+  { id: 2, title: "Building worlds in real time", creator: "pixelgarden", category: "CREATIVE", duration: "LIVE", viewers: "18.2K", color: "thumb-pink", art: "🌆" },
+  { id: 3, title: "The long way through the canyon", creator: "WanderWest", category: "ADVENTURE", duration: "LIVE", viewers: "12.6K", color: "thumb-sand", art: "🏜️" },
+  { id: 4, title: "Deep space, no fast travel", creator: "OrbitArcade", category: "GAMES", duration: "LIVE", viewers: "9.4K", color: "thumb-blue", art: "🚀" },
+  { id: 5, title: "Late night at the arcade", creator: "cassettekid", category: "RETRO BOX", duration: "LIVE", viewers: "8.1K", color: "thumb-violet", art: "🕹️" },
+  { id: 6, title: "A city built from light", creator: "softsignal", category: "SYNTHWAVE", duration: "LIVE", viewers: "6.7K", color: "thumb-teal", art: "🌃" },
+];
+
+const clips: Video[] = [
+  { id: 7, title: "One last run", creator: "NeonRacer", category: "CLIP", duration: "0:42", viewers: "1.2M", color: "thumb-cyan", art: "🏁" },
+  { id: 8, title: "The perfect combo", creator: "MikaPlays", category: "CLIP", duration: "0:28", viewers: "842K", color: "thumb-pink", art: "⚡" },
+  { id: 9, title: "Found the hidden level", creator: "pixelgarden", category: "CLIP", duration: "0:54", viewers: "716K", color: "thumb-violet", art: "🗝️" },
+  { id: 10, title: "That was way too close", creator: "WanderWest", category: "CLIP", duration: "0:36", viewers: "509K", color: "thumb-sand", art: "😅" },
+  { id: 11, title: "Synths at sunrise", creator: "softsignal", category: "CLIP", duration: "0:49", viewers: "388K", color: "thumb-teal", art: "🎹" },
+];
+
+const chatSeed = [
+  ["Combana", "Got chum here", "rose"],
+  ["Nickexprads", "Weah, cashing on the mail.", "blue"],
+  ["Oro Matila", "Enjoy it! 😂", "pink"],
+  ["MaonjBriland", "What's so chat with tight?", "violet"],
+  ["Reight datessay", "Strictly from merces 😂", "green"],
+  ["vnyling", "Great smen men!", "blue"],
+  ["Johnheinn", "Yeas! 🥰🐱", "pink"],
+  ["DannisCbung", "Lake great see 🙈", "green"],
+  ["Sanan Iose", "What: great for free...", "gold"],
+  ["Kummers", "Love a stamol emote!", "blue"],
+];
+
+const navItems = [
+  { label: "Home", icon: "⌂" },
+  { label: "Live Streams", icon: "◉" },
+  { label: "Clips", icon: "♨" },
+  { label: "Retro Box", icon: "▱" },
+  { label: "Categories", icon: "▤" },
 ];
 
 export default function Home() {
-  const [draftQuery, setDraftQuery] = useState("");
-  const [activeQuery, setActiveQuery] = useState("");
-  const [mode, setMode] = useState<"home" | "latest" | "search">("home");
-  const [selected, setSelected] = useState<Video | null>(null);
+  const [query, setQuery] = useState("");
+  const [activeNav, setActiveNav] = useState("Home");
+  const [chatMessage, setChatMessage] = useState("");
+  const [chat, setChat] = useState(chatSeed);
+  const [chatOpen, setChatOpen] = useState(true);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const allVideos = useMemo(() => [...streams, ...clips], []);
+  const matches = allVideos.filter((video) => [video.title, video.creator, video.category].join(" ").toLowerCase().includes(query.toLowerCase()));
 
-  const visible = useMemo(() => {
-    let results = [...videos];
-    if (mode === "latest") results.sort((a, b) => a.publishedHours - b.publishedHours);
-    if (mode === "search" && activeQuery) {
-      const query = activeQuery.toLowerCase();
-      results = results.filter((video) =>
-        [video.title, video.creator, video.category, video.source, ...video.tags]
-          .join(" ")
-          .toLowerCase()
-          .includes(query),
-      );
-    }
-    return results;
-  }, [activeQuery, mode]);
-
-  const related = selected
-    ? videos
-        .filter(
-          (video) =>
-            video.id !== selected.id &&
-            video.tags.some((tag) => selected.tags.includes(tag)),
-        )
-        .slice(0, 3)
-    : [];
-
-  function searchVideos(event: React.FormEvent<HTMLFormElement>) {
+  function sendChat(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setActiveQuery(draftQuery.trim());
-    setMode("search");
+    const message = chatMessage.trim();
+    if (!message) return;
+    setChat((current) => [...current, ["Guest", message, "pink"]].slice(-12));
+    setChatMessage("");
   }
-
-  function exploreLatest() {
-    setDraftQuery("");
-    setActiveQuery("");
-    setMode("latest");
-  }
-
-  const sectionTitle = mode === "latest" ? "Fresh from across the web" : activeQuery ? "Results for “" + activeQuery + "”" : "Videos to explore";
 
   return (
     <main className="streambox-page">
       <header className="topbar">
         <a className="brand" href="#" aria-label="StreamBox home">
-          <Image className="brand-logo" src="/streambox-logo.webp" alt="StreamBox" width={140} height={126} priority />
+          <span className="brand-frame"><Image className="brand-logo" src="/streambox-logo.webp" alt="StreamBox" width={140} height={126} priority /></span>
         </a>
-        <div className="account-actions">
-          <span className="guest-label"><span className="guest-avatar">G</span>Guest</span>
-          <button className="broadcast-button" onClick={() => alert("Creator channels and broadcast tools are coming soon.")}>
-            <span className="broadcast-icon">◉</span> Broadcast
-          </button>
+        <nav className="top-nav" aria-label="Main navigation">
+          {navItems.map((item) => <button key={item.label} className={activeNav === item.label ? "nav-link active" : "nav-link"} onClick={() => setActiveNav(item.label)}>{item.label}</button>)}
+        </nav>
+        <label className="top-search">
+          <span>⌕</span>
+          <input aria-label="Search videos, creators, live streams" placeholder="Search videos, creators, live streams..." value={query} onChange={(event) => setQuery(event.target.value)} />
+        </label>
+        <div className="top-actions">
+          <button className="go-live" onClick={() => window.alert("Broadcast tools are coming soon.")}><span />GO LIVE</button>
+          <button className={notificationsOpen ? "icon-button selected" : "icon-button"} aria-label="Notifications" onClick={() => setNotificationsOpen(!notificationsOpen)}>♧</button>
+          <button className="profile-button" aria-label="Guest account">G</button>
         </div>
+        {notificationsOpen && <div className="notification-popover"><strong>You’re all caught up</strong><span>Live alerts from creators you follow will appear here.</span></div>}
       </header>
 
-      <section className="discovery">
-        <div className="discovery-mark" aria-hidden="true"><span>▶</span></div>
-        <div className="eyebrow">A MORE THOUGHTFUL WAY TO WATCH</div>
-        <h1>Find your next favorite<span>.</span></h1>
-        <p className="intro-copy">Good videos, from everywhere. Take a breath and see where curiosity leads.</p>
+      <aside className="side-rail" aria-label="Quick navigation">
+        {[
+          ["⌂", "Home"], ["◉", "Live Streams"], ["♨", "Trending"], ["▱", "Library"], ["▤", "Playlists"], ["◷", "History"], ["♡", "Saved"],
+        ].map(([icon, label]) => <button key={label} aria-label={label} title={label} className={label === "Home" ? "rail-button rail-active" : "rail-button"} onClick={() => setActiveNav(label)}>{icon}</button>)}
+      </aside>
 
-        <form className="search-form" onSubmit={searchVideos}>
-          <label className="search-box">
-            <span className="search-symbol">⌕</span>
-            <input
-              aria-label="Search videos and topics"
-              placeholder="Search a video, creator, or topic"
-              value={draftQuery}
-              onChange={(event) => setDraftQuery(event.target.value)}
-            />
-            <span className="search-hint">↵</span>
-          </label>
-          <div className="search-actions">
-            <button className="search-button" type="submit">Search videos &amp; topics <span>↗</span></button>
-            <button className="latest-button" type="button" onClick={exploreLatest}>Explore latest <span>↓</span></button>
-          </div>
-        </form>
-        <div className="quiet-promise"><span>✦</span> No account needed to explore</div>
-      </section>
-
-      {mode !== "home" && (
-        <section className="video-section" aria-live="polite">
-          <div className="section-heading">
-            <div>
-              <div className="eyebrow section-eyebrow"><span className="eyebrow-rule" /> {mode === "latest" ? "LATEST VIDEOS" : "VIDEO SEARCH"}</div>
-              <h2>{sectionTitle}</h2>
-            </div>
-            <span className="video-count">{visible.length} videos</span>
-          </div>
-          {visible.length > 0 ? (
-            <div className="video-grid">
-              {visible.map((video) => (
-                <button className="video-card" key={video.id} onClick={() => setSelected(video)}>
-                  <span className={"thumbnail " + video.colors}>
-                    <span className="thumb-art">{video.art}</span>
-                    <span className="duration">{video.duration}</span>
-                  </span>
-                  <span className="card-meta">
-                    <span className="creator-avatar">{video.creator.charAt(0)}</span>
-                    <span className="card-text">
-                      <strong>{video.title}</strong>
-                      <span className="creator-name">{video.creator}</span>
-                      <span className="video-stats">{video.source} <i>·</i> {video.age}</span>
-                    </span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="empty-state">
-              <span>⌕</span>
-              <h3>No matches in this sample collection</h3>
-              <p>Try another video, creator, or topic.</p>
-            </div>
-          )}
-        </section>
-      )}
-
-      <section className="library-section" aria-label="Your library">
-        <div className="section-heading library-heading">
-          <div>
-            <div className="eyebrow section-eyebrow"><span className="eyebrow-rule" /> YOUR LIBRARY</div>
-            <h2>Pick up where you left off</h2>
-          </div>
-        </div>
-        <div className="library-grid">
-          <article className="library-card">
-            <span className="library-icon history-icon">◷</span>
-            <span className="library-copy">
-              <span className="library-kicker">01 · YOUR WATCH TRAIL</span>
-              <strong>History</strong>
-              <span>Recently watched videos, all in one place.</span>
-            </span>
-            <span className="library-arrow">↗</span>
-          </article>
-          <article className="library-card">
-            <span className="library-icon saved-icon">♡</span>
-            <span className="library-copy">
-              <span className="library-kicker">02 · KEEP THE GOOD ONES</span>
-              <strong>Saved</strong>
-              <span>Videos you want to come back to.</span>
-            </span>
-            <span className="library-arrow">↗</span>
-          </article>
-          <article className="library-card">
-            <span className="library-icon playlist-icon">≡</span>
-            <span className="library-copy">
-              <span className="library-kicker">03 · MAKE IT YOURS</span>
-              <strong>Playlist</strong>
-              <span>Collections for whatever you're into.</span>
-            </span>
-            <span className="library-arrow">↗</span>
-          </article>
-        </div>
-      </section>
-      <footer className="page-footer"><span>streambox</span><i>Curiosity, without the noise.</i><span>Preview edition</span></footer>
-
-      {selected && (
-        <div className="modal-backdrop" role="presentation" onClick={() => setSelected(null)}>
-          <section className="watch-modal" role="dialog" aria-modal="true" aria-label={"Video details: " + selected.title} onClick={(event) => event.stopPropagation()}>
-            <button className="close-modal" onClick={() => setSelected(null)} aria-label="Close">×</button>
-            <div className={"watch-screen " + selected.colors}>
-              <span className="watch-art">{selected.art}</span>
-              <span className="watch-source"><span className={"source-dot " + selected.source.toLowerCase()} /> {selected.source} video</span>
-            </div>
-            <div className="watch-details">
-              <div>
-                <div className="eyebrow section-eyebrow">{selected.category} <span>·</span> {selected.duration}</div>
-                <h2>{selected.title}</h2>
-                <p>{selected.creator} &nbsp;·&nbsp; {selected.views} views &nbsp;·&nbsp; {selected.age}</p>
+      <div className="main-content">
+        <section className={chatOpen ? "feature-layout" : "feature-layout chat-collapsed"}>
+          <article className="featured-stream">
+            <div className="hero-art">
+              <div className="hero-window"><span>NEON DISTRICT · 01:42 AM</span><i>◈</i></div>
+              <div className="hero-monitor"><div className="monitor-scene"><span className="city-sun" /><span className="city-lines" /><span className="racer">🏎️</span></div><div className="monitor-stand" /></div>
+              <div className="hero-desk" />
+              <div className="hero-person"><span>🎧</span><b /></div>
+              <div className="hero-speaker"><i /><i /><i /></div>
+              <div className="live-pill"><span /> LIVE <i />54.2K watching</div>
+              <div className="reaction-row"><span>😍 2</span><span>❤️ 7</span><span>😭 10</span><span>👍 1</span></div>
+              <div className="player-controls">
+                <div className="progress-line"><span /></div>
+                <div className="controls-left"><b>▶</b><b>»</b><b>◖))</b><span>0:00 / 13:44</span></div>
+                <div className="controls-right"><b>◖))</b><b>⚙</b><b>▣</b><b>⛶</b></div>
               </div>
             </div>
-            <div className="playback-note">Source playback will be connected as platform integrations are added.</div>
-            <div className="related-heading"><h3>Related to this</h3><span>Picked by shared topics</span></div>
-            <div className="related-list">
-              {related.map((video) => (
-                <button className="related-item" key={video.id} onClick={() => setSelected(video)}>
-                  <span className={"related-art " + video.colors}>{video.art}</span>
-                  <span><strong>{video.title}</strong><small>{video.creator} · {video.source}</small></span>
-                  <span className="related-arrow">↗</span>
-                </button>
-              ))}
+            <div className="feature-info">
+              <div className="creator-ring"><span>SB</span><i>✓</i></div>
+              <div className="feature-copy"><h1>StreamBraddox: Breathline and freedom Sigon Fase Time</h1><div className="tag-row"><span>RETRO GAMING</span><span>SYNTHWAVE LIVE</span><span>CHILL</span></div></div>
+              <button className={saved ? "save-feature saved" : "save-feature"} aria-label={saved ? "Remove from saved" : "Save stream"} onClick={() => setSaved(!saved)}>{saved ? "♥" : "♡"}</button>
+              {!chatOpen && <button className="reopen-chat" onClick={() => setChatOpen(true)}>Open live chat</button>}
+            </div>
+          </article>
+
+          {chatOpen && <aside className="chat-panel">
+            <div className="chat-header"><h2>Interactive Live Chat</h2><button aria-label="Close chat" onClick={() => setChatOpen(false)}>×</button></div>
+            <div className="chat-messages" aria-live="polite">
+              {chat.map(([name, message, tone], index) => <div className="chat-message" key={name + index}><span className={"chat-avatar avatar-" + (index % 5)}>{name.charAt(0)}</span><p><b className={"name-" + tone}>{name}:</b> {message}</p></div>)}
+            </div>
+            <form className="chat-input" onSubmit={sendChat}><input placeholder="Type a message..." aria-label="Type a chat message" value={chatMessage} onChange={(event) => setChatMessage(event.target.value)} /><button aria-label="Send chat message">➤</button></form>
+          </aside>}
+        </section>
+
+        <section className="content-section trending-section">
+          <div className="section-title"><h2>Live Now / Trending</h2><button onClick={() => setActiveNav("Live Streams")}>See all</button></div>
+          <div className="stream-strip">
+            {(query ? matches.filter((video) => video.duration === "LIVE") : streams).map((video, index) => <button className="stream-tile" key={video.id} onClick={() => setActiveNav("Live Streams")}><span className={"tile-art " + video.color}><i>{video.art}</i><em>▶</em><b><span /> {video.viewers} watching</b><small>{video.duration === "LIVE" ? "LIVE" : video.duration}</small></span><span className="tile-title"><b>{video.title}</b><small>{video.creator}</small></span></button>)}
+            {query && matches.filter((video) => video.duration === "LIVE").length === 0 && <p className="no-results">No live streams match “{query}”.</p>}
+          </div>
+        </section>
+
+        <div className="lower-grid">
+          <section className="content-section clips-section">
+            <div className="section-title"><h2>StreamBox Clips / Shortbox</h2><button onClick={() => setActiveNav("Clips")}>See all</button></div>
+            <div className="clip-strip">{clips.map((clip) => <button className="clip-card" key={clip.id}><span className={"clip-art " + clip.color}><i>{clip.art}</i><b>{clip.viewers} views</b><em>{clip.duration}</em></span><strong>{clip.title}</strong><small>{clip.creator}</small></button>)}</div>
+          </section>
+          <section className="content-section library-section">
+            <div className="section-title"><h2>Pick Up Where You Left Off</h2><button onClick={() => setActiveNav("Library")}>See all</button></div>
+            <div className="library-grid">
+              <button className="library-card" onClick={() => setActiveNav("History")}><span className="library-symbol">◷</span><b>History</b><small>Recently watched videos, all in one place.</small><i><span style={{ width: "76%" }} /></i></button>
+              <button className="library-card" onClick={() => setActiveNav("Saved")}><span className="library-symbol">♡</span><b>Saved</b><small>Videos you want to come back to...</small><i><span style={{ width: "72%" }} /></i></button>
+              <button className="library-card" onClick={() => setActiveNav("Playlists")}><span className="library-symbol">☷</span><b>Custom Playlists</b><small>Collections for whatever you’re into...</small><i><span style={{ width: "64%" }} /></i></button>
             </div>
           </section>
         </div>
-      )}
+      </div>
+      <button className="floating-spark" aria-label="Discover something new" onClick={() => setQuery("")}>✦</button>
     </main>
   );
 }
