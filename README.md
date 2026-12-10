@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StreamBox
 
-## Getting Started
+StreamBox is a video discovery prototype for finding thoughtful videos across platforms in one place. The long-term goal is to use AI to connect people with related videos without requiring them to sign into YouTube, Facebook, or other source platforms.
 
-First, run the development server:
+## Current prototype
+
+The home page demonstrates the product direction with sample content:
+
+- Browse a mixed discovery feed and filter by topic.
+- Search video titles, creators, platforms, and categories.
+- Open a video detail panel with related recommendations.
+- Explore a responsive StreamBox interface on desktop and mobile.
+
+The displayed videos and recommendation match scores are demo data. Source playback, live platform search, user accounts, and AI recommendations are not connected yet. The watch panel makes this boundary visible; platform integrations will need to follow each service's current API and embedding rules.
+
+## Run locally
+
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Next steps
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Replace sample videos with a server-side catalog and search.
+2. Add a first platform integration using its official API and supported embeds.
+3. Build a shared metadata format and related-video ranking.
+4. Add optional StreamBox accounts for saved videos and personalized preferences.
+5. Measure recommendation quality and expand platform support.
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS 4
