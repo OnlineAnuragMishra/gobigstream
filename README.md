@@ -1,17 +1,14 @@
 # StreamBox
 
-StreamBox is a video discovery prototype for finding thoughtful videos across platforms in one place. The long-term goal is to use AI to connect people with related videos without requiring them to sign into YouTube, Facebook, or other source platforms.
+StreamBox is a video discovery prototype for finding videos across platforms in one place. This preview includes sample StreamBox feed cards and real YouTube search/playback through YouTube's official Data API and embedded player.
 
-## Current prototype
+## YouTube search setup
 
-The home page demonstrates the product direction with sample content:
+1. In Google Cloud, create a project, enable **YouTube Data API v3**, and create an API key restricted to that API.
+2. Copy `.env.example` to `.env.local` and set `YOUTUBE_API_KEY` to the key. Keep this key on the server; do not put it in browser code or commit it.
+3. Start or restart StreamBox. Search works after accepting the YouTube terms and privacy notice on the home page.
 
-- Browse a mixed discovery feed and filter by topic.
-- Search video titles, creators, platforms, and categories.
-- Open a video detail panel with related recommendations.
-- Explore a responsive StreamBox interface on desktop and mobile.
-
-The displayed videos and recommendation match scores are demo data. Source playback, live platform search, user accounts, and AI recommendations are not connected yet. The watch panel makes this boundary visible; platform integrations will need to follow each service's current API and embedding rules.
+The app uses `search.list` for matching videos and `videos.list` to check whether a result can be embedded and whether it is marked Made for Kids. Video playback stays in YouTube's embedded player; StreamBox does not download or rehost YouTube videos. API quota applies, and search requests use a substantial share of the default daily quota, so increase quota through Google's approved process if needed.
 
 ## Run locally
 
@@ -24,17 +21,14 @@ npm run dev
 
 Visit [http://localhost:3000](http://localhost:3000).
 
-## Next steps
+## Current limits
 
-1. Replace sample videos with a server-side catalog and search.
-2. Add a first platform integration using its official API and supported embeds.
-3. Build a shared metadata format and related-video ranking.
-4. Add optional StreamBox accounts for saved videos and personalized preferences.
-5. Measure recommendation quality and expand platform support.
+- Stream and clip rows are illustrative sample content.
+- Search results are real YouTube metadata once an API key is configured.
+- StreamBox accounts, user uploads, live broadcasting, and AI recommendations are not implemented yet.
 
 ## Stack
 
 - Next.js 15
 - React 19
 - TypeScript
-- Tailwind CSS 4
