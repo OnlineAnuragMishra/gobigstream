@@ -18,9 +18,9 @@ body { margin: 0; background: var(--canvas); color: var(--ink); font-family: "DM
 button, input { font: inherit; }
 button { color: inherit; }
 .streambox-page { min-height: 100vh; }
-.topbar { height: 96px; max-width: 1440px; margin: 0 auto; padding: 0 5.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(23,27,43,.13); background: rgba(245,242,233,.96); }
+.topbar { height: 100px; max-width: 1440px; margin: 0 auto; padding: 0 5.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(23,27,43,.13); background: rgba(245,242,233,.96); }
 .brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); }
-.brand-logo { display: block; width: 140px; height: 126px; object-fit: contain; mix-blend-mode: multiply; }
+.brand-logo { display: block; width: 110px; height: 99px; object-fit: contain; mix-blend-mode: multiply; }
 .account-actions { display: flex; align-items: center; gap: 20px; }
 .guest-label { display: inline-flex; align-items: center; gap: 8px; color: #656a76; font-size: 11px; }
 .guest-avatar { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: #e7e1d3; color: #5f5c57; font-size: 9px; font-weight: 700; }
@@ -88,8 +88,8 @@ button { color: inherit; }
 .related-list { padding: 5px 22px 0; }.related-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 0; border: 0; background: none; text-align: left; cursor: pointer; }.related-art { flex: 0 0 62px; height: 40px; display: grid; place-items: center; border-radius: 5px; font-size: 20px; }.related-item>span:nth-child(2) { flex: 1; min-width: 0; }.related-item strong,.related-item small { display: block; }.related-item strong { margin-bottom: 3px; font-size: 9px; }.related-item small { color: #8e9a91; font-size: 8px; }.related-arrow { color: #829781; }
 
 @media (max-width: 800px) {
-  .topbar { height: 82px; padding: 0 22px; }
-  .brand-logo { width: 112px; height: 101px; }
+  .topbar { height: 100px; padding: 0 22px; }
+  .brand-logo { width: 110px; height: 99px; }
   .discovery { padding-top: 52px; }
   .video-section { margin-top: 56px; padding: 0 22px 32px; }
   .video-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 14px; }
