@@ -12,150 +12,150 @@ type Video = {
   viewers: string;
   color: string;
   art: string;
+  tags: string[];
 };
 
 const streams: Video[] = [
-  { id: 1, title: "Midnight Drift — Tokyo After Dark", creator: "NeonRacer", category: "RETRO GAMING", duration: "LIVE", viewers: "24.8K", color: "thumb-cyan", art: "🏎️" },
-  { id: 2, title: "Building worlds in real time", creator: "pixelgarden", category: "CREATIVE", duration: "LIVE", viewers: "18.2K", color: "thumb-pink", art: "🌆" },
-  { id: 3, title: "The long way through the canyon", creator: "WanderWest", category: "ADVENTURE", duration: "LIVE", viewers: "12.6K", color: "thumb-sand", art: "🏜️" },
-  { id: 4, title: "Deep space, no fast travel", creator: "OrbitArcade", category: "GAMES", duration: "LIVE", viewers: "9.4K", color: "thumb-blue", art: "🚀" },
-  { id: 5, title: "Late night at the arcade", creator: "cassettekid", category: "RETRO BOX", duration: "LIVE", viewers: "8.1K", color: "thumb-violet", art: "🕹️" },
-  { id: 6, title: "A city built from light", creator: "softsignal", category: "SYNTHWAVE", duration: "LIVE", viewers: "6.7K", color: "thumb-teal", art: "🌃" },
+  { id: 1, title: "Midnight Drift — Tokyo After Dark", creator: "NeonRacer", category: "Retro Gaming", duration: "LIVE", viewers: "24.8K", color: "thumb-cyan", art: "🏎️", tags: ["racing", "synthwave"] },
+  { id: 2, title: "Building worlds in real time", creator: "pixelgarden", category: "Creative", duration: "LIVE", viewers: "18.2K", color: "thumb-pink", art: "🌆", tags: ["design", "gaming"] },
+  { id: 3, title: "The long way through the canyon", creator: "WanderWest", category: "Adventure", duration: "LIVE", viewers: "12.6K", color: "thumb-sand", art: "🏜️", tags: ["travel", "outdoors"] },
+  { id: 4, title: "Deep space, no fast travel", creator: "OrbitArcade", category: "Games", duration: "LIVE", viewers: "9.4K", color: "thumb-blue", art: "🚀", tags: ["space", "gaming"] },
+  { id: 5, title: "Late night at the arcade", creator: "cassettekid", category: "Retro Box", duration: "LIVE", viewers: "8.1K", color: "thumb-violet", art: "🕹️", tags: ["retro", "gaming"] },
+  { id: 6, title: "A city built from light", creator: "softsignal", category: "Synthwave", duration: "LIVE", viewers: "6.7K", color: "thumb-teal", art: "🌃", tags: ["music", "design"] },
 ];
 
 const clips: Video[] = [
-  { id: 7, title: "One last run", creator: "NeonRacer", category: "CLIP", duration: "0:42", viewers: "1.2M", color: "thumb-cyan", art: "🏁" },
-  { id: 8, title: "The perfect combo", creator: "MikaPlays", category: "CLIP", duration: "0:28", viewers: "842K", color: "thumb-pink", art: "⚡" },
-  { id: 9, title: "Found the hidden level", creator: "pixelgarden", category: "CLIP", duration: "0:54", viewers: "716K", color: "thumb-violet", art: "🗝️" },
-  { id: 10, title: "That was way too close", creator: "WanderWest", category: "CLIP", duration: "0:36", viewers: "509K", color: "thumb-sand", art: "😅" },
-  { id: 11, title: "Synths at sunrise", creator: "softsignal", category: "CLIP", duration: "0:49", viewers: "388K", color: "thumb-teal", art: "🎹" },
+  { id: 7, title: "One last run", creator: "NeonRacer", category: "Clip", duration: "0:42", viewers: "1.2M", color: "thumb-cyan", art: "🏁", tags: ["racing", "gaming"] },
+  { id: 8, title: "The perfect combo", creator: "MikaPlays", category: "Clip", duration: "0:28", viewers: "842K", color: "thumb-pink", art: "⚡", tags: ["gaming", "highlight"] },
+  { id: 9, title: "Found the hidden level", creator: "pixelgarden", category: "Clip", duration: "0:54", viewers: "716K", color: "thumb-violet", art: "🗝️", tags: ["gaming", "retro"] },
+  { id: 10, title: "That was way too close", creator: "WanderWest", category: "Clip", duration: "0:36", viewers: "509K", color: "thumb-sand", art: "😅", tags: ["adventure", "travel"] },
+  { id: 11, title: "Synths at sunrise", creator: "softsignal", category: "Clip", duration: "0:49", viewers: "388K", color: "thumb-teal", art: "🎹", tags: ["music", "synthwave"] },
 ];
 
-const chatSeed = [
-  ["Combana", "Got chum here", "rose"],
-  ["Nickexprads", "Weah, cashing on the mail.", "blue"],
-  ["Oro Matila", "Enjoy it! 😂", "pink"],
-  ["MaonjBriland", "What's so chat with tight?", "violet"],
-  ["Reight datessay", "Strictly from merces 😂", "green"],
-  ["vnyling", "Great smen men!", "blue"],
-  ["Johnheinn", "Yeas! 🥰🐱", "pink"],
-  ["DannisCbung", "Lake great see 🙈", "green"],
-  ["Sanan Iose", "What: great for free...", "gold"],
-  ["Kummers", "Love a stamol emote!", "blue"],
+const recommendationRows = [
+  { title: "Because you like retro gaming", items: [
+    { id: 20, title: "A cabinet full of memories", creator: "The Pixel Archive", category: "Retro Gaming", duration: "18:20", viewers: "94K", color: "thumb-violet", art: "🕹️", tags: ["retro", "gaming"] },
+    { id: 21, title: "The soundtrack that changed games", creator: "Loop Theory", category: "Music", duration: "12:06", viewers: "182K", color: "thumb-pink", art: "🎧", tags: ["retro", "music"] },
+    { id: 22, title: "Inside a neon arcade in Osaka", creator: "Night Walks", category: "Travel", duration: "24:12", viewers: "1.1M", color: "thumb-cyan", art: "🎮", tags: ["retro", "travel"] },
+    { id: 23, title: "Speedrunning, explained slowly", creator: "Play Curious", category: "Games", duration: "09:44", viewers: "63K", color: "thumb-blue", art: "⏱️", tags: ["gaming", "learning"] },
+  ] },
+  { title: "Quick watches for a short break", items: [
+    { id: 24, title: "A tiny home with a big view", creator: "Small Spaces", category: "Design", duration: "06:18", viewers: "308K", color: "thumb-teal", art: "🏡", tags: ["design", "home"] },
+    { id: 25, title: "One brush, five skies", creator: "Theo Makes", category: "Art", duration: "04:52", viewers: "52K", color: "thumb-pink", art: "🎨", tags: ["art", "creative"] },
+    { id: 26, title: "The quietest train in Japan", creator: "Elsewhere, Slowly", category: "Travel", duration: "08:31", viewers: "711K", color: "thumb-blue", art: "🚆", tags: ["travel", "calm"] },
+    { id: 27, title: "Three easy ways to use ripe mangoes", creator: "Good Things Kitchen", category: "Food", duration: "08:32", viewers: "76K", color: "thumb-sand", art: "🥭", tags: ["mango", "food", "cooking"] },
+  ] },
+  { title: "Creative minds to follow", items: [
+    { id: 28, title: "Making a typeface from a city", creator: "Form & Feeling", category: "Design", duration: "15:46", viewers: "122K", color: "thumb-violet", art: "✍️", tags: ["design", "creative"] },
+    { id: 29, title: "Can music make a place feel real?", creator: "Room Tone", category: "Music", duration: "19:03", viewers: "201K", color: "thumb-cyan", art: "🎼", tags: ["music", "design"] },
+    { id: 30, title: "Drawing the same tree for 30 days", creator: "Theo Makes", category: "Art", duration: "11:14", viewers: "88K", color: "thumb-teal", art: "🌳", tags: ["art", "creative"] },
+    { id: 31, title: "A miniature world in a matchbox", creator: "Mira Builds", category: "Making", duration: "13:28", viewers: "450K", color: "thumb-pink", art: "✨", tags: ["craft", "creative"] },
+  ] },
+  { title: "Stories worth staying for", items: [
+    { id: 32, title: "The ocean has a sound you have never heard", creator: "Blue Planet Lab", category: "Documentary", duration: "16:51", viewers: "723K", color: "thumb-teal", art: "🐋", tags: ["ocean", "science"] },
+    { id: 33, title: "A Sunday in Kyoto, filmed on 35mm", creator: "Ari & Away", category: "Travel", duration: "09:14", viewers: "42K", color: "thumb-sand", art: "⛩️", tags: ["travel", "culture"] },
+    { id: 34, title: "Why everything you know about sleep is changing", creator: "The Curious Mind", category: "Science", duration: "21:06", viewers: "1.2M", color: "thumb-blue", art: "🌙", tags: ["science", "learning"] },
+    { id: 35, title: "I built a tiny cabin in the woods", creator: "Field Notes", category: "Documentary", duration: "18:22", viewers: "91K", color: "thumb-cyan", art: "🌲", tags: ["documentary", "outdoors"] },
+  ] },
 ];
 
-const navItems = [
-  { label: "Home", icon: "⌂" },
-  { label: "Live Streams", icon: "◉" },
-  { label: "Clips", icon: "♨" },
-  { label: "Retro Box", icon: "▱" },
-  { label: "Categories", icon: "▤" },
-];
+const videoOfDay = { title: "StreamBraddox: Breathline and freedom Sigon Fase Time", creator: "StreamBraddox", category: "RETRO GAMING · SYNTHWAVE LIVE · CHILL" };
+
+function matchesQuery(video: Video, query: string) {
+  return [video.title, video.creator, video.category, ...video.tags].join(" ").toLowerCase().includes(query.toLowerCase());
+}
 
 export default function Home() {
-  const [query, setQuery] = useState("");
-  const [activeNav, setActiveNav] = useState("Home");
-  const [chatMessage, setChatMessage] = useState("");
-  const [chat, setChat] = useState(chatSeed);
-  const [chatOpen, setChatOpen] = useState(true);
+  const [draftQuery, setDraftQuery] = useState("");
+  const [activeQuery, setActiveQuery] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const allVideos = useMemo(() => [...streams, ...clips], []);
-  const matches = allVideos.filter((video) => [video.title, video.creator, video.category].join(" ").toLowerCase().includes(query.toLowerCase()));
+  const [isPlaying, setIsPlaying] = useState(false);
 
-  function sendChat(event: React.FormEvent<HTMLFormElement>) {
+  const filteredRows = useMemo(() => recommendationRows.map((row) => ({ ...row, items: activeQuery ? row.items.filter((video) => matchesQuery(video, activeQuery)) : row.items })), [activeQuery]);
+  const visibleStreams = activeQuery ? streams.filter((video) => matchesQuery(video, activeQuery)) : streams;
+  const visibleClips = activeQuery ? clips.filter((video) => matchesQuery(video, activeQuery)) : clips;
+
+  function searchVideos(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const message = chatMessage.trim();
-    if (!message) return;
-    setChat((current) => [...current, ["Guest", message, "pink"]].slice(-12));
-    setChatMessage("");
+    setActiveQuery(draftQuery.trim());
+  }
+
+  function exploreLatest() {
+    setDraftQuery("");
+    setActiveQuery("");
+  }
+
+  function VideoCard({ video, portrait = false }: { video: Video; portrait?: boolean }) {
+    return (
+      <button className={portrait ? "clip-card" : "stream-tile"} key={video.id}>
+        <span className={(portrait ? "clip-art " : "tile-art ") + video.color}>
+          <i>{video.art}</i>
+          <b>{portrait ? video.viewers + " views" : <><span /> {video.viewers} watching</>}</b>
+          <em>{video.duration}</em>
+        </span>
+        <span className="tile-title"><b>{video.title}</b><small>{video.creator}</small></span>
+      </button>
+    );
   }
 
   return (
     <main className="streambox-page">
       <header className="topbar">
         <a className="brand" href="#" aria-label="StreamBox home">
-          <span className="brand-frame"><Image className="brand-logo" src="/streambox-logo.webp" alt="StreamBox" width={140} height={126} priority /></span>
+          <Image className="brand-logo" src="/streambox-logo.webp" alt="StreamBox" width={140} height={126} priority />
         </a>
-        <nav className="top-nav" aria-label="Main navigation">
-          {navItems.map((item) => <button key={item.label} className={activeNav === item.label ? "nav-link active" : "nav-link"} onClick={() => setActiveNav(item.label)}>{item.label}</button>)}
-        </nav>
-        <label className="top-search">
-          <span>⌕</span>
-          <input aria-label="Search videos, creators, live streams" placeholder="Search videos, creators, live streams..." value={query} onChange={(event) => setQuery(event.target.value)} />
-        </label>
         <div className="top-actions">
-          <button className="go-live" onClick={() => window.alert("Broadcast tools are coming soon.")}><span />GO LIVE</button>
+          <span className="guest-label"><span className="guest-avatar">G</span> Guest</span>
+          <button className="broadcast-button" onClick={() => window.alert("Broadcast tools are coming soon.")}><span className="broadcast-icon">◉</span> Broadcast</button>
+          <button className="go-live" onClick={() => window.alert("Go Live setup is coming soon.")}><span />GO LIVE</button>
           <button className={notificationsOpen ? "icon-button selected" : "icon-button"} aria-label="Notifications" onClick={() => setNotificationsOpen(!notificationsOpen)}>♧</button>
-          <button className="profile-button" aria-label="Guest account">G</button>
         </div>
         {notificationsOpen && <div className="notification-popover"><strong>You’re all caught up</strong><span>Live alerts from creators you follow will appear here.</span></div>}
       </header>
 
-      <aside className="side-rail" aria-label="Quick navigation">
-        {[
-          ["⌂", "Home"], ["◉", "Live Streams"], ["♨", "Trending"], ["▱", "Library"], ["▤", "Playlists"], ["◷", "History"], ["♡", "Saved"],
-        ].map(([icon, label]) => <button key={label} aria-label={label} title={label} className={label === "Home" ? "rail-button rail-active" : "rail-button"} onClick={() => setActiveNav(label)}>{icon}</button>)}
-      </aside>
-
       <div className="main-content">
-        <section className={chatOpen ? "feature-layout" : "feature-layout chat-collapsed"}>
+        <section className="search-section">
+          <div className="search-copy"><span className="eyebrow">YOUR NEXT FAVORITE IS OUT THERE</span><h1>Find something worth watching.</h1></div>
+          <form className="search-form" onSubmit={searchVideos}>
+            <label className="search-box"><span>⌕</span><input aria-label="Search videos and topics" placeholder="Search videos, creators, streams, or topics..." value={draftQuery} onChange={(event) => setDraftQuery(event.target.value)} /><span className="search-shortcut">↵</span></label>
+            <div className="search-actions"><button type="submit" className="search-button">Search videos &amp; topics <span>↗</span></button><button type="button" className="explore-button" onClick={exploreLatest}>Explore latest <span>↓</span></button></div>
+          </form>
+        </section>
+
+        <section className="daily-section" aria-label="Video of the day">
+          <div className="section-title"><div><span className="eyebrow">TODAY’S PICK</span><h2>Video of the Day</h2></div><span className="curated-label">✦ Picked for you</span></div>
           <article className="featured-stream">
             <div className="hero-art">
               <div className="hero-window"><span>NEON DISTRICT · 01:42 AM</span><i>◈</i></div>
               <div className="hero-monitor"><div className="monitor-scene"><span className="city-sun" /><span className="city-lines" /><span className="racer">🏎️</span></div><div className="monitor-stand" /></div>
-              <div className="hero-desk" />
-              <div className="hero-person"><span>🎧</span><b /></div>
-              <div className="hero-speaker"><i /><i /><i /></div>
-              <div className="live-pill"><span /> LIVE <i />54.2K watching</div>
+              <div className="hero-desk" /><div className="hero-person"><span>🎧</span><b /></div><div className="hero-speaker"><i /><i /><i /></div>
+              <div className="daily-live-pill"><span /> FEATURED STREAM <i />54.2K watching</div>
+              <button className="hero-play" aria-label={isPlaying ? "Pause featured stream" : "Play featured stream"} onClick={() => setIsPlaying(!isPlaying)}>{isPlaying ? "Ⅱ" : "▶"}</button>
               <div className="reaction-row"><span>😍 2</span><span>❤️ 7</span><span>😭 10</span><span>👍 1</span></div>
-              <div className="player-controls">
-                <div className="progress-line"><span /></div>
-                <div className="controls-left"><b>▶</b><b>»</b><b>◖))</b><span>0:00 / 13:44</span></div>
-                <div className="controls-right"><b>◖))</b><b>⚙</b><b>▣</b><b>⛶</b></div>
-              </div>
+              <div className="player-controls"><div className="progress-line"><span /></div><div className="controls-left"><b>{isPlaying ? "Ⅱ" : "▶"}</b><b>»</b><b>◖))</b><span>{isPlaying ? "0:12" : "0:00"} / 13:44</span></div><div className="controls-right"><b>◖))</b><b>⚙</b><b>▣</b><b>⛶</b></div></div>
             </div>
-            <div className="feature-info">
-              <div className="creator-ring"><span>SB</span><i>✓</i></div>
-              <div className="feature-copy"><h1>StreamBraddox: Breathline and freedom Sigon Fase Time</h1><div className="tag-row"><span>RETRO GAMING</span><span>SYNTHWAVE LIVE</span><span>CHILL</span></div></div>
-              <button className={saved ? "save-feature saved" : "save-feature"} aria-label={saved ? "Remove from saved" : "Save stream"} onClick={() => setSaved(!saved)}>{saved ? "♥" : "♡"}</button>
-              {!chatOpen && <button className="reopen-chat" onClick={() => setChatOpen(true)}>Open live chat</button>}
-            </div>
+            <div className="feature-info"><div className="creator-ring"><span>SB</span><i>✓</i></div><div className="feature-copy"><h3>{videoOfDay.title}</h3><p>{videoOfDay.creator}</p><div className="tag-row"><span>RETRO GAMING</span><span>SYNTHWAVE LIVE</span><span>CHILL</span></div></div><button className="watch-button" onClick={() => setIsPlaying(!isPlaying)}>{isPlaying ? "Pause" : "Watch now"} <span>↗</span></button></div>
           </article>
-
-          {chatOpen && <aside className="chat-panel">
-            <div className="chat-header"><h2>Interactive Live Chat</h2><button aria-label="Close chat" onClick={() => setChatOpen(false)}>×</button></div>
-            <div className="chat-messages" aria-live="polite">
-              {chat.map(([name, message, tone], index) => <div className="chat-message" key={name + index}><span className={"chat-avatar avatar-" + (index % 5)}>{name.charAt(0)}</span><p><b className={"name-" + tone}>{name}:</b> {message}</p></div>)}
-            </div>
-            <form className="chat-input" onSubmit={sendChat}><input placeholder="Type a message..." aria-label="Type a chat message" value={chatMessage} onChange={(event) => setChatMessage(event.target.value)} /><button aria-label="Send chat message">➤</button></form>
-          </aside>}
         </section>
 
         <section className="content-section trending-section">
-          <div className="section-title"><h2>Live Now / Trending</h2><button onClick={() => setActiveNav("Live Streams")}>See all</button></div>
-          <div className="stream-strip">
-            {(query ? matches.filter((video) => video.duration === "LIVE") : streams).map((video, index) => <button className="stream-tile" key={video.id} onClick={() => setActiveNav("Live Streams")}><span className={"tile-art " + video.color}><i>{video.art}</i><em>▶</em><b><span /> {video.viewers} watching</b><small>{video.duration === "LIVE" ? "LIVE" : video.duration}</small></span><span className="tile-title"><b>{video.title}</b><small>{video.creator}</small></span></button>)}
-            {query && matches.filter((video) => video.duration === "LIVE").length === 0 && <p className="no-results">No live streams match “{query}”.</p>}
-          </div>
+          <div className="section-title"><h2>Live Now / Trending Streams</h2><button>See all</button></div>
+          <div className="stream-strip">{visibleStreams.map((video) => <VideoCard video={video} key={video.id} />)}{activeQuery && visibleStreams.length === 0 && <p className="no-results">No trending streams matched “{activeQuery}”.</p>}</div>
         </section>
 
-        <div className="lower-grid">
-          <section className="content-section clips-section">
-            <div className="section-title"><h2>StreamBox Clips / Shortbox</h2><button onClick={() => setActiveNav("Clips")}>See all</button></div>
-            <div className="clip-strip">{clips.map((clip) => <button className="clip-card" key={clip.id}><span className={"clip-art " + clip.color}><i>{clip.art}</i><b>{clip.viewers} views</b><em>{clip.duration}</em></span><strong>{clip.title}</strong><small>{clip.creator}</small></button>)}</div>
-          </section>
-          <section className="content-section library-section">
-            <div className="section-title"><h2>Pick Up Where You Left Off</h2><button onClick={() => setActiveNav("Library")}>See all</button></div>
-            <div className="library-grid">
-              <button className="library-card" onClick={() => setActiveNav("History")}><span className="library-symbol">◷</span><b>History</b><small>Recently watched videos, all in one place.</small><i><span style={{ width: "76%" }} /></i></button>
-              <button className="library-card" onClick={() => setActiveNav("Saved")}><span className="library-symbol">♡</span><b>Saved</b><small>Videos you want to come back to...</small><i><span style={{ width: "72%" }} /></i></button>
-              <button className="library-card" onClick={() => setActiveNav("Playlists")}><span className="library-symbol">☷</span><b>Custom Playlists</b><small>Collections for whatever you’re into...</small><i><span style={{ width: "64%" }} /></i></button>
-            </div>
-          </section>
-        </div>
+        <section className="content-section clips-section">
+          <div className="section-title"><h2>StreamBox Clips / Scrolls</h2><button>See all</button></div>
+          <div className="clip-strip">{visibleClips.map((video) => <VideoCard video={video} portrait key={video.id} />)}{activeQuery && visibleClips.length === 0 && <p className="no-results">No clips matched “{activeQuery}”.</p>}</div>
+        </section>
+
+        <section className="content-section explore-section">
+          <div className="section-title explore-heading"><div><span className="eyebrow">A LITTLE MORE LIKE YOU</span><h2>Explore</h2></div>{activeQuery ? <span className="query-label">Recommendations for “{activeQuery}”</span> : <span className="curated-label">✦ Updated for your curiosity</span>}</div>
+          <div className="recommendation-rows">
+            {filteredRows.filter((row) => row.items.length > 0).map((row) => <section className="recommendation-row" key={row.title}><div className="section-title"><h3>{row.title}</h3><button>See all</button></div><div className="stream-strip">{row.items.map((video) => <VideoCard video={video} key={video.id} />)}</div></section>)}
+            {activeQuery && filteredRows.every((row) => row.items.length === 0) && <div className="empty-results"><span>⌕</span><h3>No recommendations found</h3><p>Try a different creator, video, or topic.</p></div>}
+          </div>
+        </section>
       </div>
-      <button className="floating-spark" aria-label="Discover something new" onClick={() => setQuery("")}>✦</button>
     </main>
   );
 }
