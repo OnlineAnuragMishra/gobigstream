@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Video = {
   id: number;
@@ -13,6 +13,16 @@ type Video = {
   color: string;
   art: string;
   tags: string[];
+};
+
+type YoutubeVideo = {
+  id: string;
+  title: string;
+  channelTitle: string;
+  description: string;
+  thumbnail: string;
+  publishedAt: string;
+  madeForKids?: boolean;
 };
 
 const streams: Video[] = [
@@ -70,19 +80,75 @@ export default function Home() {
   const [activeQuery, setActiveQuery] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [youtubeResults, setYoutubeResults] = useState<YoutubeVideo[]>([]);
+  const [youtubeLoading, setYoutubeLoading] = useState(false);
+  const [youtubeError, setYoutubeError] = useState("");
+  const [selectedYoutube, setSelectedYoutube] = useState<YoutubeVideo | null>(null);
+  const [youtubeConsent, setYoutubeConsent] = useState(false);
+  const [consentReady, setConsentReady] = useState(false);
+
+  useEffect(() => {
+    const accepted = window.localStorage.getItem("streambox-youtube-consent-v1") === "accepted";
+    setYoutubeConsent(accepted);
+    setConsentReady(true);
+  }, []);
 
   const filteredRows = useMemo(() => recommendationRows.map((row) => ({ ...row, items: activeQuery ? row.items.filter((video) => matchesQuery(video, activeQuery)) : row.items })), [activeQuery]);
   const visibleStreams = activeQuery ? streams.filter((video) => matchesQuery(video, activeQuery)) : streams;
   const visibleClips = activeQuery ? clips.filter((video) => matchesQuery(video, activeQuery)) : clips;
 
-  function searchVideos(event: React.FormEvent<HTMLFormElement>) {
+  async function searchVideos(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setActiveQuery(draftQuery.trim());
+    const query = draftQuery.trim();
+    setActiveQuery(query);
+    setSelectedYoutube(null);
+    setYoutubeResults([]);
+    setYoutubeError("");
+    if (!query) return;
+    if (!youtubeConsent) {
+      setYoutubeError("Please accept the YouTube search and privacy notice before searching.");
+      return;
+    }
+
+    setYoutubeLoading(true);
+    try {
+      const response = await fetch(`/api/youtube/search?q=${encodeURIComponent(query)}`);
+      const payload = await response.json();
+      if (!response.ok) {
+        setYoutubeError(payload.error ?? "YouTube search is temporarily unavailable.");
+        return;
+      }
+      setYoutubeResults(payload.items ?? []);
+    } catch {
+      setYoutubeError("Couldn’t reach YouTube search. Please try again.");
+    } finally {
+      setYoutubeLoading(false);
+    }
+  }
+
+  async function playYoutubeVideo(video: YoutubeVideo) {
+    setYoutubeError("");
+    try {
+      const response = await fetch(`/api/youtube/videos/${encodeURIComponent(video.id)}`);
+      const payload = await response.json();
+      if (!response.ok || payload.embeddable === false) {
+        setYoutubeError(payload.error ?? "This video can’t be played in an embedded player.");
+        return;
+      }
+      setSelectedYoutube({ ...video, madeForKids: payload.madeForKids === true });
+      setIsPlaying(false);
+      document.getElementById("daily-video")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch {
+      setYoutubeError("Couldn’t confirm this video’s playback status. Please try another result.");
+    }
   }
 
   function exploreLatest() {
     setDraftQuery("");
     setActiveQuery("");
+    setYoutubeResults([]);
+    setYoutubeError("");
+    setSelectedYoutube(null);
   }
 
   function VideoCard({ video, portrait = false }: { video: Video; portrait?: boolean }) {
@@ -118,14 +184,26 @@ export default function Home() {
           <div className="search-copy"><span className="eyebrow">YOUR NEXT FAVORITE IS OUT THERE</span><h1>Find something worth watching.</h1></div>
           <form className="search-form" onSubmit={searchVideos}>
             <label className="search-box"><span>⌕</span><input aria-label="Search videos and topics" placeholder="Search videos, creators, streams, or topics..." value={draftQuery} onChange={(event) => setDraftQuery(event.target.value)} /><span className="search-shortcut">↵</span></label>
-            <div className="search-actions"><button type="submit" className="search-button">Search videos &amp; topics <span>↗</span></button><button type="button" className="explore-button" onClick={exploreLatest}>Explore latest <span>↓</span></button></div>
+            <div className="search-actions"><button type="submit" className="search-button" disabled={!consentReady || !youtubeConsent}>Search videos &amp; topics <span>↗</span></button><button type="button" className="explore-button" onClick={exploreLatest}>Explore latest <span>↓</span></button></div>
+            <label className="youtube-consent"><input type="checkbox" checked={youtubeConsent} disabled={!consentReady} onChange={(event) => { const accepted = event.target.checked; setYoutubeConsent(accepted); if (accepted) window.localStorage.setItem("streambox-youtube-consent-v1", "accepted"); else window.localStorage.removeItem("streambox-youtube-consent-v1"); }} /><span>I agree to the <a href="/terms" target="_blank" rel="noreferrer">StreamBox Terms</a> and <a href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer">YouTube Terms of Service</a>. See the <a href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</span></label>
           </form>
         </section>
 
-        <section className="daily-section" aria-label="Video of the day">
-          <div className="section-title"><div><span className="eyebrow">TODAY’S PICK</span><h2>Video of the Day</h2></div><span className="curated-label">✦ Picked for you</span></div>
+        {activeQuery && <section className="youtube-results" aria-live="polite">
+          <div className="section-title"><div><span className="eyebrow">YOUTUBE SEARCH</span><h2>Results for “{activeQuery}”</h2></div><span className="curated-label">YouTube videos</span></div>
+          {youtubeLoading && <p className="youtube-message">Searching YouTube…</p>}
+          {!youtubeLoading && youtubeError && <div className="youtube-message youtube-error">{youtubeError}{youtubeError.includes("YOUTUBE_API_KEY") && <span>Add a YouTube Data API key as <code>YOUTUBE_API_KEY</code> in the server environment, then restart StreamBox.</span>}</div>}
+          {!youtubeLoading && !youtubeError && youtubeResults.length > 0 && <div className="youtube-result-grid">{youtubeResults.map((video) => <button className="youtube-result" key={video.id} onClick={() => playYoutubeVideo(video)}>
+            <span className="youtube-thumbnail"><Image src={video.thumbnail} alt="" width={480} height={270} unoptimized /></span>
+            <span className="youtube-result-copy"><strong>{video.title}</strong><small>{video.channelTitle}</small><span className="youtube-attribution">▶ YouTube</span></span>
+          </button>)}</div>}
+          {!youtubeLoading && !youtubeError && youtubeResults.length === 0 && <p className="youtube-message">No YouTube results for this search.</p>}
+        </section>}
+
+        <section className="daily-section" id="daily-video" aria-label="Video of the day">
+          <div className="section-title"><div><span className="eyebrow">{selectedYoutube ? "PLAYING FROM YOUTUBE" : "TODAY’S PICK"}</span><h2>{selectedYoutube ? "Now Playing" : "Video of the Day"}</h2></div><span className="curated-label">{selectedYoutube ? "Original YouTube player" : "✦ Picked for you"}</span></div>
           <article className="featured-stream">
-            <div className="hero-art">
+            {selectedYoutube ? <div className="youtube-player-wrap"><iframe className="youtube-player" src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(selectedYoutube.id)}?rel=0&playsinline=1`} title={selectedYoutube.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div> : <div className="hero-art">
               <div className="hero-window"><span>NEON DISTRICT · 01:42 AM</span><i>◈</i></div>
               <div className="hero-monitor"><div className="monitor-scene"><span className="city-sun" /><span className="city-lines" /><span className="racer">🏎️</span></div><div className="monitor-stand" /></div>
               <div className="hero-desk" /><div className="hero-person"><span>🎧</span><b /></div><div className="hero-speaker"><i /><i /><i /></div>
@@ -133,8 +211,8 @@ export default function Home() {
               <button className="hero-play" aria-label={isPlaying ? "Pause featured stream" : "Play featured stream"} onClick={() => setIsPlaying(!isPlaying)}>{isPlaying ? "Ⅱ" : "▶"}</button>
               <div className="reaction-row"><span>😍 2</span><span>❤️ 7</span><span>😭 10</span><span>👍 1</span></div>
               <div className="player-controls"><div className="progress-line"><span /></div><div className="controls-left"><b>{isPlaying ? "Ⅱ" : "▶"}</b><b>»</b><b>◖))</b><span>{isPlaying ? "0:12" : "0:00"} / 13:44</span></div><div className="controls-right"><b>◖))</b><b>⚙</b><b>▣</b><b>⛶</b></div></div>
-            </div>
-            <div className="feature-info"><div className="creator-ring"><span>SB</span><i>✓</i></div><div className="feature-copy"><h3>{videoOfDay.title}</h3><p>{videoOfDay.creator}</p><div className="tag-row"><span>RETRO GAMING</span><span>SYNTHWAVE LIVE</span><span>CHILL</span></div></div><button className="watch-button" onClick={() => setIsPlaying(!isPlaying)}>{isPlaying ? "Pause" : "Watch now"} <span>↗</span></button></div>
+            </div>}
+            <div className="feature-info"><div className="creator-ring"><span>{selectedYoutube ? "YT" : "SB"}</span><i>✓</i></div><div className="feature-copy"><h3>{selectedYoutube?.title ?? videoOfDay.title}</h3><p>{selectedYoutube ? <>{selectedYoutube.channelTitle} · <a href={`https://www.youtube.com/watch?v=${encodeURIComponent(selectedYoutube.id)}`} target="_blank" rel="noreferrer">Open on YouTube ↗</a></> : videoOfDay.creator}</p>{selectedYoutube ? <><span className="youtube-attribution">Original title and thumbnail · YouTube</span>{selectedYoutube.madeForKids && <span className="youtube-content-note">Made for Kids · player tracking is disabled in StreamBox</span>}</> : <div className="tag-row"><span>RETRO GAMING</span><span>SYNTHWAVE LIVE</span><span>CHILL</span></div>}</div>{selectedYoutube && <button className="watch-button" onClick={() => setSelectedYoutube(null)}>Back to pick</button>}</div>
           </article>
         </section>
 
@@ -156,6 +234,7 @@ export default function Home() {
           </div>
         </section>
       </div>
+      <footer className="site-footer"><span>StreamBox uses the official YouTube player for YouTube videos.</span><span><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer">YouTube Terms</a></span></footer>
     </main>
   );
 }
