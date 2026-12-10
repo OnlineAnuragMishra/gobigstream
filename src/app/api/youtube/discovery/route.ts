@@ -32,7 +32,13 @@ async function youtubeJson(path: string, params: Record<string, string>, revalid
   const response = await fetch(url, { next: { revalidate: revalidateSeconds } });
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
-    const reason = payload?.error?.errors?.[0]?.reason;
+    const apiError = payload?.error;
+    const providerMessage = typeof apiError?.message === "string" ? apiError.message : "";
+    const invalidKey = /API key.*(?:not valid|invalid)|invalid API key/i.test(providerMessage);
+    const detailReason = Array.isArray(apiError?.details)
+      ? apiError.details.find((detail: { reason?: unknown }) => typeof detail?.reason === "string")?.reason
+      : undefined;
+    const reason = invalidKey ? "API_KEY_INVALID" : detailReason ?? apiError?.errors?.[0]?.reason;
     const safeReason = typeof reason === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(reason) ? reason : "unknown";
     throw new Error(`HTTP ${response.status} ${safeReason}`);
   }
