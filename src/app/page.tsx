@@ -13,6 +13,7 @@ const videos: Video[] = [
   { id: 6, title: "The ocean has a sound you have never heard", creator: "Blue Planet Lab", source: "Vimeo", category: "Science", duration: "16:51", views: "723K", age: "6 days ago", colors: "ocean", art: "🐋", tags: ["Science", "Documentary", "Nature"] },
   { id: 7, title: "Learning to draw by drawing badly", creator: "Theo Makes", source: "YouTube", category: "Creativity", duration: "11:03", views: "107K", age: "4 days ago", colors: "studio", art: "🎨", tags: ["Creativity", "Learning", "Ideas"] },
   { id: 8, title: "A train ride through the Swiss Alps", creator: "Elsewhere, Slowly", source: "Facebook", category: "Travel", duration: "24:10", views: "512K", age: "2 weeks ago", colors: "alps", art: "🚞", tags: ["Travel", "Nature", "Documentary"] },
+  { id: 9, title: "Three easy ways to use ripe mangoes", creator: "Good Things Kitchen", source: "YouTube", category: "Food", duration: "08:32", views: "76K", age: "1 day ago", colors: "kitchen", art: "🥭", tags: ["Food", "Lifestyle"] },
 ];
 const filters = ["For you", "Trending", "Documentary", "Travel", "Science", "Food", "Ideas", "Creativity"];
 
