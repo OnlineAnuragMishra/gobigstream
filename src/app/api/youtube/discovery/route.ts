@@ -40,7 +40,14 @@ async function youtubeJson(path: string, params: Record<string, string>, revalid
       : undefined;
     const reason = invalidKey ? "API_KEY_INVALID" : detailReason ?? apiError?.errors?.[0]?.reason;
     const safeReason = typeof reason === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(reason) ? reason : "unknown";
-    throw new Error(`HTTP ${response.status} ${safeReason}`);
+    const safeMessage = providerMessage
+      .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[redacted]")
+      .replace(/key\s*=\s*[^&\s]+/gi, "key=[redacted]")
+      .replace(/https?:\/\/\S+/gi, "[URL]")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 140);
+    throw new Error(`HTTP ${response.status} ${safeReason}${safeMessage ? ` — ${safeMessage}` : ""}`);
   }
   return payload;
 }
@@ -119,7 +126,8 @@ function describeFeedFailure(error: unknown) {
     return "API key is invalid or blocked by its restrictions";
   }
   const status = message.match(/HTTP (\d{3})/)?.[1];
-  return status ? `YouTube API returned HTTP ${status}` : "YouTube API request failed";
+  const detail = message.split(" — ").slice(1).join(" — ");
+  return status ? `YouTube API returned HTTP ${status}${detail ? `: ${detail}` : ""}` : "YouTube API request failed";
 }
 
 async function safely<T>(label: string, load: () => Promise<T>, errors: string[]) {
