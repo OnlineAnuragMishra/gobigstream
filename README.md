@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StreamBox
 
-## Getting Started
+StreamBox is a video discovery prototype for finding videos across platforms in one place. The homepage now uses YouTube API content for its featured video, live broadcasts, popular videos, recent #shorts results, and four topic feeds. Search and playback use YouTube's official Data API and embedded player.
 
-First, run the development server:
+## YouTube API setup
+
+1. In Google Cloud, create a project, enable **YouTube Data API v3**, and create an API key restricted to that API.
+2. Copy `.env.example` to `.env.local` and set `YOUTUBE_API_KEY` to the key. Keep this key on the server; do not put it in browser code or commit it.
+3. Start or restart StreamBox. The homepage feeds and search load after accepting the YouTube terms and privacy notice on the home page.
+
+The app uses `search.list` and `videos.list` for video metadata, embeddability, and Made for Kids status. Video playback stays in YouTube's embedded player; StreamBox does not download or rehost YouTube videos. The public API does not label Shorts directly, so that row uses recent popular `#shorts` search results under three minutes; it may contain some regular videos. API quota applies, and `search.list` uses substantially more quota than `videos.list`. Homepage feeds are cached for 30 minutes.
+
+## Run locally
+
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Current limits
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Homepage feed and search results are real YouTube metadata once an API key is configured and the visitor accepts the notice.
+- The four Explore rows are topic searches, not personalized recommendations.
+- StreamBox accounts, user uploads, live broadcasting, and AI recommendations are not implemented yet.
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 15
+- React 19
+- TypeScript
